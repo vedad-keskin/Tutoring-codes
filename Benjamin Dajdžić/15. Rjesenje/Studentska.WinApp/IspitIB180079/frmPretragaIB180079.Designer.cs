@@ -117,6 +117,7 @@
             dgvPodaci.Size = new Size(1342, 347);
             dgvPodaci.TabIndex = 4;
             dgvPodaci.CellContentClick += dgvPodaci_CellContentClick;
+            dgvPodaci.CellDoubleClick += dgvPodaci_CellDoubleClick;
             // 
             // Student
             // 
