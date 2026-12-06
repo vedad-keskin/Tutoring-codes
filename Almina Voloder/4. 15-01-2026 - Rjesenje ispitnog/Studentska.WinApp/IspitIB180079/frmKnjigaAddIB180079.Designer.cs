@@ -135,6 +135,7 @@
             Controls.Add(pbSlika);
             Name = "frmKnjigaAddIB180079";
             Text = "Podaci o knjizi";
+            Load += frmKnjigaAddIB180079_Load;
             ((System.ComponentModel.ISupportInitialize)pbSlika).EndInit();
             ((System.ComponentModel.ISupportInitialize)err).EndInit();
             ResumeLayout(false);

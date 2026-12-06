@@ -156,6 +156,7 @@ namespace Studentska.WinApp.IspitIB180079
         private void dgvPodaci_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+
             if (e.ColumnIndex == 6)
             {
 
@@ -219,6 +220,34 @@ namespace Studentska.WinApp.IspitIB180079
                 UcitajPodatke();
 
             }
+        }
+
+        private void dgvPodaci_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+
+            if(e.ColumnIndex <= 5)
+            {
+
+                var odabranaStudentKnjiga = dgvPodaci.SelectedRows[0].DataBoundItem as StudentiKnjigeIB180079;
+
+
+                var frmKnjigaEdit = new frmKnjigaAddIB180079(odabranaStudentKnjiga.Knjiga);
+
+                if (frmKnjigaEdit.ShowDialog() == DialogResult.OK)
+                {
+
+                    UcitajComboBox();
+                    UcitajPodatke();
+
+                }
+
+
+
+
+            }
+
+
         }
     }
 }
