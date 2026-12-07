@@ -124,6 +124,7 @@
             btnNovaPrijava.TabIndex = 3;
             btnNovaPrijava.Text = "Nova prijava";
             btnNovaPrijava.UseVisualStyleBackColor = true;
+            btnNovaPrijava.Click += btnNovaPrijava_Click;
             // 
             // btnPrint
             // 
@@ -133,6 +134,7 @@
             btnPrint.TabIndex = 3;
             btnPrint.Text = "Print";
             btnPrint.UseVisualStyleBackColor = true;
+            btnPrint.Click += btnPrint_Click;
             // 
             // dgvPodaci
             // 

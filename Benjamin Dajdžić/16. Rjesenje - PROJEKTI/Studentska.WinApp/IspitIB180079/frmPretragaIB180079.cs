@@ -1,5 +1,6 @@
 ﻿using Studentska.Data.IspitIB180079;
 using Studentska.Servis.Servisi;
+using Studentska.WinApp.Izvjestaji;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,6 +18,8 @@ namespace Studentska.WinApp.IspitIB180079
     {
 
         StudentiProjektiServis studentiProjektiServis = new StudentiProjektiServis();
+
+        List<StudentiProjektiIB180079> podaci;
 
         public frmPretragaIB180079()
         {
@@ -53,7 +56,7 @@ namespace Studentska.WinApp.IspitIB180079
 
 
 
-            var podaci = studentiProjektiServis
+            podaci = studentiProjektiServis
                 .GetAllIncluded()
                 .Where(x => x.Projekat.Naziv.ToLower().Contains(filter)
                 || $"{x.Student.Ime} {x.Student.Prezime}".ToLower().Contains(filter))
@@ -129,6 +132,31 @@ namespace Studentska.WinApp.IspitIB180079
                 UcitajPodatke();
 
             }
+
+
+        }
+
+        private void btnNovaPrijava_Click(object sender, EventArgs e)
+        {
+
+            var frmAddPrijava = new frmPrijavaAddEditIB180079();
+
+            if (frmAddPrijava.ShowDialog() == DialogResult.OK)
+            {
+
+                UcitajPodatke();
+
+            }
+
+        }
+
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+
+            var frmIzvjestaj = new frmIzvjestaji(podaci);
+
+
+            frmIzvjestaj.Show();
 
 
         }
