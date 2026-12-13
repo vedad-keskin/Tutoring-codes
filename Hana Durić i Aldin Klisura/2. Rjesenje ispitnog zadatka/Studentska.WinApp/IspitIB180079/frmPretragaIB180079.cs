@@ -104,6 +104,7 @@ namespace Studentska.WinApp.IspitIB180079
             var podaci = studentiKnjigeServis
                 .GetAllIncluded() // .ToList();
                 .Where(x => x.Vracena == vracena)
+                //.Where(x => x.VracenaInfo == vracena)
                 .Where(x => x.Knjiga.Naziv.ToLower().Trim().Contains(pretraga) ||
                 $"{x.Student.Ime} {x.Student.Prezime}".ToLower().Trim().Contains(pretraga))
                 //.Where(x => x.KnjigaId == knjiga.Id)
@@ -191,12 +192,37 @@ namespace Studentska.WinApp.IspitIB180079
             else if (e.ColumnIndex == 7)
             {
 
-                studentiKnjigeServis.Remove(odabranaStudentKnjiga);
+                if (MessageBox.Show("Da li ste sigurni da želite izbrisati odabrani podatak?","Pitanje",MessageBoxButtons.OKCancel,MessageBoxIcon.Question) == DialogResult.OK)
+                {
 
-                UcitajPodatke();
+
+                    studentiKnjigeServis.Remove(odabranaStudentKnjiga);
+
+                    UcitajPodatke();
+
+                }
+
 
             }
 
+
+        }
+
+        private void btnDodajKnjigu_Click(object sender, EventArgs e)
+        {
+
+            var frmKnjigaAdd = new frmKnjigaAddEditIB180079();
+
+
+            //frmKnjigaAdd.Show();
+
+            if (frmKnjigaAdd.ShowDialog() == DialogResult.OK)
+            {
+
+                UcitajComboBox();
+                UcitajPodatke();
+
+            }
 
         }
     }
