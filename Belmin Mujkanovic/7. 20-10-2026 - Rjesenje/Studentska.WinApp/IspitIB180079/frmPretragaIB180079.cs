@@ -111,7 +111,7 @@ namespace Studentska.WinApp.IspitIB180079
                                                                                             //.Where(x => (x.Student.Aktivan == true && aktivan == "Aktivni") || 
                                                                                             //(x.Student.Aktivan == false && aktivan == "Neaktivni") || 
                                                                                             //(aktivan == "Svi"))
-                .Where(x => x.DatumIznajmljivanja >= datumOd && x.DatumIznajmljivanja <= datumDo)
+                //.Where(x => x.DatumIznajmljivanja >= datumOd && x.DatumIznajmljivanja <= datumDo)
 
                 .ToList();
 
@@ -246,6 +246,21 @@ namespace Studentska.WinApp.IspitIB180079
             }
 
 
+        }
+
+        private void btnIznajmljivanja_Click(object sender, EventArgs e)
+        {
+            var frmIznajmljivanja = new frmIznajmljivanjaIB180079();
+
+            if (frmIznajmljivanja.ShowDialog() == DialogResult.OK)
+            {
+
+                UcitajComboBox();
+
+                UcitajPodatke();
+
+
+            }
         }
     }
 }

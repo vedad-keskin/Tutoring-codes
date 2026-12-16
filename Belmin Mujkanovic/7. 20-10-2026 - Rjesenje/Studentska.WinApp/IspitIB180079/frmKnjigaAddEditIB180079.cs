@@ -37,37 +37,72 @@ namespace Studentska.WinApp.IspitIB180079
         private void btnSacuvaj_Click(object sender, EventArgs e)
         {
 
-            var naziv = txtNaziv.Text;
-            var autor = txtAutor.Text;
 
-
-            //   STRING -> INT 
-            var brojPrimjeraka =  int.Parse(txtBrojPrimjeraka.Text);
-
-            // IMAGE -> BYTE[]
-            var slika = ImageHelper.ImageToByte(pbSlika.Image);
-
-
-            //var novaKnjiga = new KnjigeIB180079();
-
-            //novaKnjiga.Naziv = naziv;
-            //novaKnjiga.Autor = autor;
-
-            var novaKnjiga = new KnjigeIB180079()
+            if (ValidirajUnos())
             {
-                //Id = 4,
-                Naziv = naziv,
-                Autor = autor,
-                BrojPrimjeraka = brojPrimjeraka,
-                Slika = slika
-            };
+
+                var naziv = txtNaziv.Text;
+                var autor = txtAutor.Text;
 
 
-            knjigeServis.Add(novaKnjiga);
+                //   STRING -> INT 
+                var brojPrimjeraka = int.Parse(txtBrojPrimjeraka.Text);
+
+                // IMAGE -> BYTE[]
+                var slika = ImageHelper.ImageToByte(pbSlika.Image);
 
 
-            DialogResult = DialogResult.OK;
+                //var novaKnjiga = new KnjigeIB180079();
 
+                //novaKnjiga.Naziv = naziv;
+                //novaKnjiga.Autor = autor;
+
+                // dodatne validacije radiit prije dodavanja
+
+                if ( knjigeServis.GetAll()
+                    .Exists(x => x.Naziv.ToLower().Trim() == naziv.ToLower().Trim() && x.Autor.ToLower().Trim() == autor.ToLower().Trim())     )
+                {
+
+                    MessageBox.Show($"Knjiga sa {naziv} od autora {autor} već postoji!", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                }else if (brojPrimjeraka <= 0)
+                {
+
+                    MessageBox.Show($"Broj primjeraka mora biti veći od 0.", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    var novaKnjiga = new KnjigeIB180079()
+                    {
+                        //Id = 4,
+                        Naziv = naziv,
+                        Autor = autor,
+                        BrojPrimjeraka = brojPrimjeraka,
+                        Slika = slika
+                    };
+
+
+                    knjigeServis.Add(novaKnjiga);
+
+
+                    DialogResult = DialogResult.OK;
+
+                }
+
+            }
+
+
+
+
+        }
+
+        private bool ValidirajUnos()
+        {
+
+            return Helpers.Validator.ValidanUnos(pbSlika, err, "Obavezan unos") &&
+                Helpers.Validator.ValidanUnos(txtNaziv, err, "Obavezan unos") &&
+                Helpers.Validator.ValidanUnos(txtAutor, err, "Obavezan unos") &&
+                Helpers.Validator.ValidanUnos(txtBrojPrimjeraka, err, "Obavezan unos");
 
         }
     }
