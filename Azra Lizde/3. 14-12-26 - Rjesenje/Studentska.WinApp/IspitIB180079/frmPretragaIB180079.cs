@@ -1,0 +1,67 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Studentska.Servis;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Studentska.WinApp.IspitIB180079
+{
+    public partial class frmPretragaIB180079 : Form
+    {
+
+        StudentskaDbContext db = new StudentskaDbContext();
+
+
+
+        // dft. constr.
+        public frmPretragaIB180079()
+        {
+            InitializeComponent();
+
+            //lblPretaga.Text = "Vedad";
+
+            //txtPretraga.Text = "Keskin";
+
+        }
+
+        private void frmPretragaIB180079_Load(object sender, EventArgs e)
+        {
+            dgvPodaci.AutoGenerateColumns = false;
+
+            UcitajPodatke();
+
+        }
+
+        private void UcitajPodatke()
+        {
+
+            // List -> vector/niz
+
+            // podaci[0] = 1	1	1	2025-12-23 14:12:05.858335	
+            // podaci[1] = 2	1	2	2025-12-26 14:12:05.858335	
+            // podaci[2] = 3	2	1	2025-12-23 14:12:05.858335	
+            // podaci[3] = 4	3	3	2025-12-23 14:12:05.858335	2025-12-28 14:12:05.858335
+
+
+            var podaci = db.StudentiKnjigeIB180079
+                //.Include(x => x.Student)
+                .Include(x => x.Knjiga)
+                .ToList();
+
+            dgvPodaci.DataSource = podaci;
+
+
+            Text = $"Broj prikazanih podataka: {podaci.Count()}";
+
+
+        }
+
+
+    }
+}
