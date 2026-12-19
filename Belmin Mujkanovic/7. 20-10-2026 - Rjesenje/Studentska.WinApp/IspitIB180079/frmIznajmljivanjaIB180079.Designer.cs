@@ -38,7 +38,12 @@
             Knjiga = new DataGridViewTextBoxColumn();
             DatumIznajmljivanja = new DataGridViewTextBoxColumn();
             Vracena = new DataGridViewCheckBoxColumn();
+            btnGenerisi = new Button();
+            btnPotvrda = new Button();
+            groupBox1 = new GroupBox();
+            txtInfo = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgvPodaci).BeginInit();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -138,11 +143,52 @@
             Vracena.ReadOnly = true;
             Vracena.Width = 75;
             // 
+            // btnGenerisi
+            // 
+            btnGenerisi.Location = new Point(12, 306);
+            btnGenerisi.Name = "btnGenerisi";
+            btnGenerisi.Size = new Size(171, 23);
+            btnGenerisi.TabIndex = 6;
+            btnGenerisi.Text = "Generiši iznajmljivanja";
+            btnGenerisi.UseVisualStyleBackColor = true;
+            btnGenerisi.Click += btnGenerisi_Click;
+            // 
+            // btnPotvrda
+            // 
+            btnPotvrda.Location = new Point(641, 306);
+            btnPotvrda.Name = "btnPotvrda";
+            btnPotvrda.Size = new Size(128, 23);
+            btnPotvrda.TabIndex = 6;
+            btnPotvrda.Text = "Potvrda";
+            btnPotvrda.UseVisualStyleBackColor = true;
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(txtInfo);
+            groupBox1.Location = new Point(12, 335);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(757, 195);
+            groupBox1.TabIndex = 7;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Generator info";
+            // 
+            // txtInfo
+            // 
+            txtInfo.Location = new Point(6, 22);
+            txtInfo.Multiline = true;
+            txtInfo.Name = "txtInfo";
+            txtInfo.ScrollBars = ScrollBars.Vertical;
+            txtInfo.Size = new Size(745, 167);
+            txtInfo.TabIndex = 0;
+            // 
             // frmIznajmljivanjaIB180079
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(781, 313);
+            ClientSize = new Size(781, 542);
+            Controls.Add(groupBox1);
+            Controls.Add(btnPotvrda);
+            Controls.Add(btnGenerisi);
             Controls.Add(dgvPodaci);
             Controls.Add(btnIznajmi);
             Controls.Add(cmbKnjiga);
@@ -154,6 +200,8 @@
             FormClosed += frmIznajmljivanjaIB180079_FormClosed;
             Load += frmIznajmljivanjaIB180079_Load;
             ((System.ComponentModel.ISupportInitialize)dgvPodaci).EndInit();
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -170,5 +218,9 @@
         private DataGridViewTextBoxColumn Knjiga;
         private DataGridViewTextBoxColumn DatumIznajmljivanja;
         private DataGridViewCheckBoxColumn Vracena;
+        private Button btnGenerisi;
+        private Button btnPotvrda;
+        private GroupBox groupBox1;
+        private TextBox txtInfo;
     }
 }
