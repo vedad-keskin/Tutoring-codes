@@ -10,17 +10,31 @@ namespace Studentska.Data.IspitIB180079
     public class StudentiKnjigeIB180079
     {
 
-        public int Id { get; set; }
+        public int Id { get; set; } // 1
 
-        public int StudentId { get; set; }
-        public Student Student { get; set; }
+        public int StudentId { get; set; } // 1
+        public Student Student { get; set; } // NULL 
+
+        public string StudentInfo => $"({Student?.Indeks ?? "N/A"}) {Student?.Ime ?? "N/A"} {Student?.Prezime ?? "N/A"}";
 
 
-        public int KnjigaId { get; set; }
+        public int KnjigaId { get; set; } // 1 
         public KnjigeIB180079 Knjiga { get; set; }
+        public string KnjigaInfo => $"{Knjiga?.Naziv ?? "N/A"} ({Knjiga?.Autor ?? "N/A"})";
 
-        public DateTime DatumIznajmljivanja { get; set; }
-        public DateTime? DatumVracanja { get; set; }
+
+
+
+
+        public DateTime DatumIznajmljivanja { get; set; } // 2025-12-23 14:12:05.858335
+        public DateTime? DatumVracanja { get; set; } // NULL 
+
+        // calc. par. 
+        public bool VracenaInfo => DatumVracanja == null ? false : true;
+
+        public bool Vracena { get; set; }
+
+
 
 
 
