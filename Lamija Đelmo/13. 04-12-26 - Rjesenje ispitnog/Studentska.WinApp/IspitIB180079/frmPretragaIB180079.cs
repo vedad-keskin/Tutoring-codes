@@ -209,7 +209,7 @@ namespace Studentska.WinApp.IspitIB180079
                 odabranaStudentKnjiga.DatumVracanja = DateTime.Now;
 
 
-                studentiKnjigeServis.Update( odabranaStudentKnjiga );
+                studentiKnjigeServis.Update(odabranaStudentKnjiga);
 
 
                 UcitajPodatke();
@@ -222,7 +222,47 @@ namespace Studentska.WinApp.IspitIB180079
 
 
             }
+            else if (e.ColumnIndex == 7)
+            {
 
+
+                if (MessageBox.Show("Da li ste sigurni da želite pobrisati odabrani zapis?", "Pitanje", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+                {
+
+
+                    var odabranaStudentKnjiga = dgvPodaci.SelectedRows[0].DataBoundItem as StudentiKnjigeIB180079;
+
+
+                    studentiKnjigeServis.Remove(odabranaStudentKnjiga);
+
+
+                    UcitajPodatke();
+
+                }
+
+
+
+
+
+            }
+
+
+
+        }
+
+        private void btnDodajKnjigu_Click(object sender, EventArgs e)
+        {
+
+            var frmAddKnjiga = new frmKnjigaAddEditIB180079();
+
+            if (frmAddKnjiga.ShowDialog() == DialogResult.OK)
+            {
+
+                UcitajComboBox();
+
+                UcitajPodatke();
+
+            }
 
 
         }
