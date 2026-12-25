@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Studentska.Data.IspitIB180079;
 using Studentska.Servis;
+using Studentska.Servis.Servisi;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,7 +17,11 @@ namespace Studentska.WinApp.IspitIB180079
     public partial class frmPretragaIB180079 : Form
     {
 
-        StudentskaDbContext db = new StudentskaDbContext();
+        //StudentskaDbContext db = new StudentskaDbContext();
+
+        StudentiKnjigeServis studentiKnjigeServis = new StudentiKnjigeServis();
+
+        KnjigeServis knjigeServis = new KnjigeServis();
 
 
         // dft. constr.
@@ -35,12 +41,52 @@ namespace Studentska.WinApp.IspitIB180079
 
             dgvPodaci.AutoGenerateColumns = false;
 
+            UcitajComboBox();
+
             UcitajPodatke();
+
+        }
+
+        private void UcitajComboBox()
+        {
+
+            cmbKnjiga.DataSource = knjigeServis.GetAll();
+
+            cmbKnjiga.DisplayMember = "Naziv";
+
+            cmbAktivan.SelectedIndex = 0;
+
 
         }
 
         private void UcitajPodatke()
         {
+
+            // FILTERI :
+
+            // 1. CHECKBOX -> bool
+
+            var vracena = chbVracena.Checked;
+
+            // 2. TEXTBOX -> string
+
+            var pretraga = txtPretraga.Text.ToLower().Trim();
+
+            // 3.1 COMBOBOX -> obj -> Knjiga
+
+            var knjiga = cmbKnjiga.SelectedItem as KnjigeIB180079;
+
+            // 3.2 COMBOBOX -> obj -> string/int .. string 99% .. int 
+
+            var aktivan = cmbAktivan.SelectedItem as string; // "Svi" "Aktivni" "Neaktivni"
+            //var aktivan =  int.Parse(cmbAktivan.SelectedItem as string);
+
+            // 4. DATE TIME PICKERI -> DateTime 
+
+            var datumOd = dtpDatumOd.Value;
+            var datumDo = dtpDatumDo.Value;
+
+
 
             // podaci[0] = 1	1	1	2025-12-23 14:12:05.858335	
             // + Student -> Include
@@ -53,10 +99,41 @@ namespace Studentska.WinApp.IspitIB180079
             // podaci[3] = 4	3	3	2025-12-23 14:12:05.858335	2025-12-27 14:12:05.858335
 
 
-            var podaci = db.StudentiKnjigeIB180079
-                .Include(x => x.Student)
-                .Include(x => x.Knjiga)
-                .ToList();
+            //var podaci = db.StudentiKnjigeIB180079
+            //    .Include(x => x.Student)
+            //    .Include(x => x.Knjiga)
+            //    .ToList();
+
+
+            var podaci = studentiKnjigeServis
+                         .GetAllIncluded() // db.Set<T>.ToList();
+                                           //.Where(x => x.Vracena == vracena)
+                                           //.Where(x => x.Knjiga.Naziv.ToLower().Trim().Contains(pretraga) ||
+                                           //$"{x.Student.Ime} {x.Student.Prezime}".ToLower().Trim().Contains(pretraga))
+                                           //.Where(x => x.Knjiga.Id == knjiga.Id)
+                         //.Where(x => (aktivan == "Aktivni" && x.Student.Aktivan) ||
+                         //(aktivan == "Neaktivni" && !x.Student.Aktivan) || (aktivan == "Svi"))
+                         .Where(x => x.DatumIznajmljivanja >=  datumOd && x.DatumIznajmljivanja <= datumDo)
+                         .ToList();
+
+            //var filtriranaLista = new List<StudentiKnjigeIB180079>();
+
+
+            //for (int i = 0; i < podaci.Count(); i++)
+            //{
+
+            //    if (podaci[i].Vracena == vracena)
+            //    {
+
+            //        filtriranaLista.Add(podaci[i]);
+
+            //    }
+
+
+            //}
+
+
+
 
 
 
@@ -68,8 +145,42 @@ namespace Studentska.WinApp.IspitIB180079
 
         }
 
+        private void chbVracena_CheckedChanged(object sender, EventArgs e)
+        {
+            //MessageBox.Show("Test");
 
 
+            UcitajPodatke();
 
+        }
+
+        private void txtPretraga_TextChanged(object sender, EventArgs e)
+        {
+
+            UcitajPodatke();
+
+        }
+
+        private void cmbKnjiga_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+            UcitajPodatke();
+
+        }
+
+        private void cmbAktivan_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UcitajPodatke();
+        }
+
+        private void dtpDatumOd_ValueChanged(object sender, EventArgs e)
+        {
+            UcitajPodatke();
+        }
+
+        private void dtpDatumDo_ValueChanged(object sender, EventArgs e)
+        {
+            UcitajPodatke();
+        }
     }
 }

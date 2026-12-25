@@ -18,6 +18,10 @@ namespace Studentska.Data.IspitIB180079
         public string StudentInfo => $"({Student?.Indeks ?? "N/A"}) {Student?.Ime ?? "N/A"} {Student?.Prezime ?? "N/A"}";
 
 
+        public bool AktivanInfo => Student?.Aktivan ?? false;
+
+
+
         public int KnjigaId { get; set; } // 1 
         public KnjigeIB180079 Knjiga { get; set; }
         public string KnjigaInfo => $"{Knjiga?.Naziv ?? "N/A"} ({Knjiga?.Autor ?? "N/A"})";
