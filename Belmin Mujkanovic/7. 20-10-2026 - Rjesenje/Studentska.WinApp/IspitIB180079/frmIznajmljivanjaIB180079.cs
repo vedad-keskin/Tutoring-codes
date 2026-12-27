@@ -4,6 +4,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Studentska.Data.Entiteti;
 using Studentska.Data.IspitIB180079;
 using Studentska.Servis.Servisi;
+using Studentska.WinApp.Izvjestaji;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -179,8 +180,8 @@ namespace Studentska.WinApp.IspitIB180079
 
 
                 if (!studentiKnjigeServis.GetAll()
-                    .Exists( x => x.StudentId == student.Id 
-                    && x.KnjigaId == sveKnjige[i].Id   )          )
+                    .Exists(x => x.StudentId == student.Id
+                    && x.KnjigaId == sveKnjige[i].Id))
                 {
 
                     Thread.Sleep(300);
@@ -219,7 +220,7 @@ namespace Studentska.WinApp.IspitIB180079
                 // -- ispis
                 // -- ucitavanja
 
-                MessageBox.Show($"Uspješno su generisana iznajmljivanja","Informacija",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show($"Uspješno su generisana iznajmljivanja", "Informacija", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 UcitajPodatke();
 
@@ -236,6 +237,19 @@ namespace Studentska.WinApp.IspitIB180079
 
 
 
+
+
+        }
+
+        private void btnPotvrda_Click(object sender, EventArgs e)
+        {
+
+            var student = cmbStudent.SelectedItem as Student;
+
+
+            var frmIzvjestaj = new frmIzvjestaji(student);
+
+            frmIzvjestaj.ShowDialog();
 
 
         }

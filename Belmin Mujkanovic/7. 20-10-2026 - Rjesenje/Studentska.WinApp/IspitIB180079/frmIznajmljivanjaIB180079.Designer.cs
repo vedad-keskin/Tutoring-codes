@@ -49,18 +49,18 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(12, 9);
+            label1.Location = new Point(14, 12);
             label1.Name = "label1";
-            label1.Size = new Size(51, 15);
+            label1.Size = new Size(63, 20);
             label1.TabIndex = 0;
             label1.Text = "Student:";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(332, 9);
+            label2.Location = new Point(379, 12);
             label2.Name = "label2";
-            label2.Size = new Size(43, 15);
+            label2.Size = new Size(54, 20);
             label2.TabIndex = 0;
             label2.Text = "Knjiga:";
             // 
@@ -68,25 +68,28 @@
             // 
             cmbStudent.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStudent.FormattingEnabled = true;
-            cmbStudent.Location = new Point(12, 27);
+            cmbStudent.Location = new Point(14, 36);
+            cmbStudent.Margin = new Padding(3, 4, 3, 4);
             cmbStudent.Name = "cmbStudent";
-            cmbStudent.Size = new Size(314, 23);
+            cmbStudent.Size = new Size(358, 28);
             cmbStudent.TabIndex = 1;
             // 
             // cmbKnjiga
             // 
             cmbKnjiga.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbKnjiga.FormattingEnabled = true;
-            cmbKnjiga.Location = new Point(332, 27);
+            cmbKnjiga.Location = new Point(379, 36);
+            cmbKnjiga.Margin = new Padding(3, 4, 3, 4);
             cmbKnjiga.Name = "cmbKnjiga";
-            cmbKnjiga.Size = new Size(328, 23);
+            cmbKnjiga.Size = new Size(374, 28);
             cmbKnjiga.TabIndex = 1;
             // 
             // btnIznajmi
             // 
-            btnIznajmi.Location = new Point(662, 27);
+            btnIznajmi.Location = new Point(757, 36);
+            btnIznajmi.Margin = new Padding(3, 4, 3, 4);
             btnIznajmi.Name = "btnIznajmi";
-            btnIznajmi.Size = new Size(109, 23);
+            btnIznajmi.Size = new Size(125, 31);
             btnIznajmi.TabIndex = 2;
             btnIznajmi.Text = "Iznajmi";
             btnIznajmi.UseVisualStyleBackColor = true;
@@ -98,13 +101,12 @@
             dgvPodaci.AllowUserToDeleteRows = false;
             dgvPodaci.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvPodaci.Columns.AddRange(new DataGridViewColumn[] { StudentInfo, Knjiga, DatumIznajmljivanja, Vracena });
-            dgvPodaci.Location = new Point(12, 55);
-            dgvPodaci.Margin = new Padding(3, 2, 3, 2);
+            dgvPodaci.Location = new Point(14, 73);
             dgvPodaci.Name = "dgvPodaci";
             dgvPodaci.ReadOnly = true;
             dgvPodaci.RowHeadersWidth = 51;
             dgvPodaci.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPodaci.Size = new Size(759, 246);
+            dgvPodaci.Size = new Size(867, 328);
             dgvPodaci.TabIndex = 5;
             // 
             // StudentInfo
@@ -145,9 +147,10 @@
             // 
             // btnGenerisi
             // 
-            btnGenerisi.Location = new Point(12, 306);
+            btnGenerisi.Location = new Point(14, 408);
+            btnGenerisi.Margin = new Padding(3, 4, 3, 4);
             btnGenerisi.Name = "btnGenerisi";
-            btnGenerisi.Size = new Size(171, 23);
+            btnGenerisi.Size = new Size(195, 31);
             btnGenerisi.TabIndex = 6;
             btnGenerisi.Text = "Generiši iznajmljivanja";
             btnGenerisi.UseVisualStyleBackColor = true;
@@ -155,37 +158,42 @@
             // 
             // btnPotvrda
             // 
-            btnPotvrda.Location = new Point(641, 306);
+            btnPotvrda.Location = new Point(733, 408);
+            btnPotvrda.Margin = new Padding(3, 4, 3, 4);
             btnPotvrda.Name = "btnPotvrda";
-            btnPotvrda.Size = new Size(128, 23);
+            btnPotvrda.Size = new Size(146, 31);
             btnPotvrda.TabIndex = 6;
             btnPotvrda.Text = "Potvrda";
             btnPotvrda.UseVisualStyleBackColor = true;
+            btnPotvrda.Click += btnPotvrda_Click;
             // 
             // groupBox1
             // 
             groupBox1.Controls.Add(txtInfo);
-            groupBox1.Location = new Point(12, 335);
+            groupBox1.Location = new Point(14, 447);
+            groupBox1.Margin = new Padding(3, 4, 3, 4);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(757, 195);
+            groupBox1.Padding = new Padding(3, 4, 3, 4);
+            groupBox1.Size = new Size(865, 260);
             groupBox1.TabIndex = 7;
             groupBox1.TabStop = false;
             groupBox1.Text = "Generator info";
             // 
             // txtInfo
             // 
-            txtInfo.Location = new Point(6, 22);
+            txtInfo.Location = new Point(7, 29);
+            txtInfo.Margin = new Padding(3, 4, 3, 4);
             txtInfo.Multiline = true;
             txtInfo.Name = "txtInfo";
             txtInfo.ScrollBars = ScrollBars.Vertical;
-            txtInfo.Size = new Size(745, 167);
+            txtInfo.Size = new Size(851, 221);
             txtInfo.TabIndex = 0;
             // 
             // frmIznajmljivanjaIB180079
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(781, 542);
+            ClientSize = new Size(893, 723);
             Controls.Add(groupBox1);
             Controls.Add(btnPotvrda);
             Controls.Add(btnGenerisi);
@@ -195,6 +203,7 @@
             Controls.Add(cmbStudent);
             Controls.Add(label2);
             Controls.Add(label1);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "frmIznajmljivanjaIB180079";
             Text = "Iznajmljivanje knjiga";
             FormClosed += frmIznajmljivanjaIB180079_FormClosed;
