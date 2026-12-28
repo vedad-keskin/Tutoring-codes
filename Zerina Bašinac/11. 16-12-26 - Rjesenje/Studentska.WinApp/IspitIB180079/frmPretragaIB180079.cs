@@ -111,9 +111,9 @@ namespace Studentska.WinApp.IspitIB180079
                                            //.Where(x => x.Knjiga.Naziv.ToLower().Trim().Contains(pretraga) ||
                                            //$"{x.Student.Ime} {x.Student.Prezime}".ToLower().Trim().Contains(pretraga))
                                            //.Where(x => x.Knjiga.Id == knjiga.Id)
-                         //.Where(x => (aktivan == "Aktivni" && x.Student.Aktivan) ||
-                         //(aktivan == "Neaktivni" && !x.Student.Aktivan) || (aktivan == "Svi"))
-                         .Where(x => x.DatumIznajmljivanja >=  datumOd && x.DatumIznajmljivanja <= datumDo)
+                                           //.Where(x => (aktivan == "Aktivni" && x.Student.Aktivan) ||
+                                           //(aktivan == "Neaktivni" && !x.Student.Aktivan) || (aktivan == "Svi"))
+                         .Where(x => x.DatumIznajmljivanja >= datumOd && x.DatumIznajmljivanja <= datumDo)
                          .ToList();
 
             //var filtriranaLista = new List<StudentiKnjigeIB180079>();
@@ -181,6 +181,69 @@ namespace Studentska.WinApp.IspitIB180079
         private void dtpDatumDo_ValueChanged(object sender, EventArgs e)
         {
             UcitajPodatke();
+        }
+
+        private void dgvPodaci_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+            if (e.ColumnIndex == 6)
+            {
+
+                var odabranaStudentKnjiga = dgvPodaci.SelectedRows[0].DataBoundItem as StudentiKnjigeIB180079;
+
+                odabranaStudentKnjiga.DatumVracanja = DateTime.Now;
+                odabranaStudentKnjiga.Vracena = true;
+
+                studentiKnjigeServis.Update(odabranaStudentKnjiga);
+
+                UcitajPodatke();
+
+
+                //MessageBox.Show($"{odabranaStudentKnjiga.Student} {odabranaStudentKnjiga.Knjiga}");
+
+            }
+            else if (e.ColumnIndex == 7)
+            {
+
+
+
+
+                if (MessageBox.Show("Da li ste sigurni da želite izbrisati odabrani zapis?", "Pitanje", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+                {
+
+                    var odabranaStudentKnjiga = dgvPodaci.SelectedRows[0].DataBoundItem as StudentiKnjigeIB180079;
+
+
+                    studentiKnjigeServis.Remove(odabranaStudentKnjiga);
+
+
+                    UcitajPodatke();
+
+                }
+
+            }
+
+
+        }
+
+        private void btnDodajKnjigu_Click(object sender, EventArgs e)
+        {
+
+            var frmAddKnjiga = new frmKnjigaAddEditIB180079();
+
+
+            if (frmAddKnjiga.ShowDialog() == DialogResult.OK)
+            {
+
+
+                UcitajPodatke();
+
+                UcitajComboBox();
+
+
+            }
+
+
         }
     }
 }

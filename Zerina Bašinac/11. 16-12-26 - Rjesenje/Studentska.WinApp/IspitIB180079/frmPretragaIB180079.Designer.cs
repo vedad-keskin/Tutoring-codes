@@ -41,6 +41,7 @@
             DatumVracanja = new DataGridViewTextBoxColumn();
             Vracena = new DataGridViewCheckBoxColumn();
             Povrat = new DataGridViewButtonColumn();
+            Ukloni = new DataGridViewButtonColumn();
             label1 = new Label();
             cmbKnjiga = new ComboBox();
             cmbAktivan = new ComboBox();
@@ -84,7 +85,7 @@
             // 
             // btnIznajmljivanja
             // 
-            btnIznajmljivanja.Location = new Point(866, 36);
+            btnIznajmljivanja.Location = new Point(1046, 35);
             btnIznajmljivanja.Margin = new Padding(3, 4, 3, 4);
             btnIznajmljivanja.Name = "btnIznajmljivanja";
             btnIznajmljivanja.Size = new Size(159, 31);
@@ -94,28 +95,30 @@
             // 
             // btnDodajKnjigu
             // 
-            btnDodajKnjigu.Location = new Point(701, 36);
+            btnDodajKnjigu.Location = new Point(881, 35);
             btnDodajKnjigu.Margin = new Padding(3, 4, 3, 4);
             btnDodajKnjigu.Name = "btnDodajKnjigu";
             btnDodajKnjigu.Size = new Size(159, 31);
             btnDodajKnjigu.TabIndex = 3;
             btnDodajKnjigu.Text = "Dodaj knjigu";
             btnDodajKnjigu.UseVisualStyleBackColor = true;
+            btnDodajKnjigu.Click += btnDodajKnjigu_Click;
             // 
             // dgvPodaci
             // 
             dgvPodaci.AllowUserToAddRows = false;
             dgvPodaci.AllowUserToDeleteRows = false;
             dgvPodaci.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPodaci.Columns.AddRange(new DataGridViewColumn[] { StudentInfo, AktivanInfo, Knjiga, DatumIznajmljivanja, DatumVracanja, Vracena, Povrat });
+            dgvPodaci.Columns.AddRange(new DataGridViewColumn[] { StudentInfo, AktivanInfo, Knjiga, DatumIznajmljivanja, DatumVracanja, Vracena, Povrat, Ukloni });
             dgvPodaci.Location = new Point(14, 125);
             dgvPodaci.Margin = new Padding(3, 4, 3, 4);
             dgvPodaci.Name = "dgvPodaci";
             dgvPodaci.ReadOnly = true;
             dgvPodaci.RowHeadersWidth = 51;
             dgvPodaci.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPodaci.Size = new Size(1014, 326);
+            dgvPodaci.Size = new Size(1191, 326);
             dgvPodaci.TabIndex = 4;
+            dgvPodaci.CellContentClick += dgvPodaci_CellContentClick;
             // 
             // StudentInfo
             // 
@@ -181,6 +184,16 @@
             Povrat.UseColumnTextForButtonValue = true;
             Povrat.Width = 125;
             // 
+            // Ukloni
+            // 
+            Ukloni.HeaderText = "";
+            Ukloni.MinimumWidth = 6;
+            Ukloni.Name = "Ukloni";
+            Ukloni.ReadOnly = true;
+            Ukloni.Text = "Ukloni";
+            Ukloni.UseColumnTextForButtonValue = true;
+            Ukloni.Width = 125;
+            // 
             // label1
             // 
             label1.AutoSize = true;
@@ -196,7 +209,7 @@
             cmbKnjiga.FormattingEnabled = true;
             cmbKnjiga.Location = new Point(14, 90);
             cmbKnjiga.Name = "cmbKnjiga";
-            cmbKnjiga.Size = new Size(263, 28);
+            cmbKnjiga.Size = new Size(319, 28);
             cmbKnjiga.TabIndex = 5;
             cmbKnjiga.SelectedIndexChanged += cmbKnjiga_SelectedIndexChanged;
             // 
@@ -205,7 +218,7 @@
             cmbAktivan.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbAktivan.FormattingEnabled = true;
             cmbAktivan.Items.AddRange(new object[] { "Svi", "Aktivni", "Neaktivni" });
-            cmbAktivan.Location = new Point(283, 90);
+            cmbAktivan.Location = new Point(339, 90);
             cmbAktivan.Name = "cmbAktivan";
             cmbAktivan.Size = new Size(230, 28);
             cmbAktivan.TabIndex = 6;
@@ -214,7 +227,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(283, 67);
+            label2.Location = new Point(339, 67);
             label2.Name = "label2";
             label2.Size = new Size(61, 20);
             label2.TabIndex = 0;
@@ -223,7 +236,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(521, 67);
+            label3.Location = new Point(566, 67);
             label3.Name = "label3";
             label3.Size = new Size(174, 20);
             label3.TabIndex = 0;
@@ -232,7 +245,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(779, 67);
+            label4.Location = new Point(889, 67);
             label4.Name = "label4";
             label4.Size = new Size(30, 20);
             label4.TabIndex = 0;
@@ -240,17 +253,17 @@
             // 
             // dtpDatumDo
             // 
-            dtpDatumDo.Location = new Point(779, 90);
+            dtpDatumDo.Location = new Point(889, 91);
             dtpDatumDo.Name = "dtpDatumDo";
-            dtpDatumDo.Size = new Size(250, 27);
+            dtpDatumDo.Size = new Size(316, 27);
             dtpDatumDo.TabIndex = 7;
             dtpDatumDo.ValueChanged += dtpDatumDo_ValueChanged;
             // 
             // dtpDatumOd
             // 
-            dtpDatumOd.Location = new Point(519, 90);
+            dtpDatumOd.Location = new Point(566, 91);
             dtpDatumOd.Name = "dtpDatumOd";
-            dtpDatumOd.Size = new Size(250, 27);
+            dtpDatumOd.Size = new Size(317, 27);
             dtpDatumOd.TabIndex = 7;
             dtpDatumOd.Value = new DateTime(2000, 12, 25, 0, 0, 0, 0);
             dtpDatumOd.ValueChanged += dtpDatumOd_ValueChanged;
@@ -260,7 +273,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(1041, 467);
+            ClientSize = new Size(1217, 467);
             Controls.Add(dtpDatumOd);
             Controls.Add(dtpDatumDo);
             Controls.Add(cmbAktivan);
@@ -294,6 +307,12 @@
         private DataGridView dgvPodaci;
         private Label label1;
         private ComboBox cmbKnjiga;
+        private ComboBox cmbAktivan;
+        private Label label2;
+        private Label label3;
+        private Label label4;
+        private DateTimePicker dtpDatumDo;
+        private DateTimePicker dtpDatumOd;
         private DataGridViewTextBoxColumn StudentInfo;
         private DataGridViewCheckBoxColumn AktivanInfo;
         private DataGridViewTextBoxColumn Knjiga;
@@ -301,11 +320,6 @@
         private DataGridViewTextBoxColumn DatumVracanja;
         private DataGridViewCheckBoxColumn Vracena;
         private DataGridViewButtonColumn Povrat;
-        private ComboBox cmbAktivan;
-        private Label label2;
-        private Label label3;
-        private Label label4;
-        private DateTimePicker dtpDatumDo;
-        private DateTimePicker dtpDatumOd;
+        private DataGridViewButtonColumn Ukloni;
     }
 }
