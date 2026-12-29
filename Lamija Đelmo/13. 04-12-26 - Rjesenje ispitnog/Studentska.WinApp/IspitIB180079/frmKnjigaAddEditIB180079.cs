@@ -67,10 +67,11 @@ namespace Studentska.WinApp.IspitIB180079
 
                     MessageBox.Show($"Broj primjeraka ne smije biti 0 ili negativna vrijednost","Upozorenje",MessageBoxButtons.OK,MessageBoxIcon.Exclamation);
 
-                }else if (
+                }
+                else if (
                     knjigeServis.GetAll().Exists(x => 
                     x.Naziv.ToLower().Trim() == naziv.ToLower().Trim() 
-                && x.Autor.ToLower().Trim() == autor.ToLower().Trim()     ))
+                && x.Autor.ToLower().Trim() == autor.ToLower().Trim()))
                 {
 
                      MessageBox.Show($"Knjiga sa nazivom {naziv} već postoji.","Upozorenje",MessageBoxButtons.OK,MessageBoxIcon.Exclamation);

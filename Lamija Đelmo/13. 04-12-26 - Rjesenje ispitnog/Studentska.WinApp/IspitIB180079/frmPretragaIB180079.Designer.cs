@@ -105,6 +105,7 @@
             btnIznajmljivanja.TabIndex = 3;
             btnIznajmljivanja.Text = "Iznajmljivanja";
             btnIznajmljivanja.UseVisualStyleBackColor = true;
+            btnIznajmljivanja.Click += btnIznajmljivanja_Click;
             // 
             // dgvPodaci
             // 
@@ -272,6 +273,7 @@
             dtpDatumDo.Name = "dtpDatumDo";
             dtpDatumDo.Size = new Size(337, 27);
             dtpDatumDo.TabIndex = 7;
+            dtpDatumDo.Value = new DateTime(2027, 12, 29, 17, 39, 0, 0);
             dtpDatumDo.ValueChanged += dtpDatumDo_ValueChanged;
             // 
             // frmPretragaIB180079
