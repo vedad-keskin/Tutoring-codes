@@ -92,6 +92,7 @@
             btnIznajmljivanja.TabIndex = 3;
             btnIznajmljivanja.Text = "Iznajmljivanja";
             btnIznajmljivanja.UseVisualStyleBackColor = true;
+            btnIznajmljivanja.Click += btnIznajmljivanja_Click;
             // 
             // btnDodajKnjigu
             // 
@@ -257,6 +258,7 @@
             dtpDatumDo.Name = "dtpDatumDo";
             dtpDatumDo.Size = new Size(316, 27);
             dtpDatumDo.TabIndex = 7;
+            dtpDatumDo.Value = new DateTime(2027, 12, 30, 17, 58, 0, 0);
             dtpDatumDo.ValueChanged += dtpDatumDo_ValueChanged;
             // 
             // dtpDatumOd

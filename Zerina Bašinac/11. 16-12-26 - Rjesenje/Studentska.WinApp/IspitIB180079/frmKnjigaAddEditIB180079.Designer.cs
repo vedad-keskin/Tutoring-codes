@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             pbSlika = new PictureBox();
             label1 = new Label();
             label2 = new Label();
@@ -38,7 +39,9 @@
             btnSacuvaj = new Button();
             btnUcitajSliku = new Button();
             ofd = new OpenFileDialog();
+            err = new ErrorProvider(components);
             ((System.ComponentModel.ISupportInitialize)pbSlika).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)err).BeginInit();
             SuspendLayout();
             // 
             // pbSlika
@@ -124,6 +127,10 @@
             // 
             ofd.FileName = "openFileDialog1";
             // 
+            // err
+            // 
+            err.ContainerControl = this;
+            // 
             // frmKnjigaAddEditIB180079
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -141,6 +148,7 @@
             Name = "frmKnjigaAddEditIB180079";
             Text = "Podaci o knjizi";
             ((System.ComponentModel.ISupportInitialize)pbSlika).EndInit();
+            ((System.ComponentModel.ISupportInitialize)err).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -157,5 +165,6 @@
         private Button btnSacuvaj;
         private Button btnUcitajSliku;
         private OpenFileDialog ofd;
+        private ErrorProvider err;
     }
 }
